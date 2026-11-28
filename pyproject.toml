@@ -31,10 +31,10 @@ mcp = [
 ]
 desktop = [
     "platformdirs>=4.13.5",
-    "pyqt6>=6.11.0",
-    "pyqt6-webengine>=6.11.0",
+    "pyqt6>=6.11.0; sys_platform == 'linux'",
+    "pyqt6-webengine>=6.11.0; sys_platform == 'linux'",
     "pywebview>=6.1",
-    "qtpy>=2.4.3",
+    "qtpy>=2.4.3; sys_platform == 'linux'",
 ]
 
 [build-system]
