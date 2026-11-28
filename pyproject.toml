@@ -11,12 +11,14 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "pydantic>=2.14.1",
     "pydantic-settings>=2.13",
 ]
 
 [project.scripts]
 unicli = "uniclare_client.interfaces.cli.entry:run"
 unimcp = "uniclare_client.interfaces.mcp.entry:run"
+uniapi = "uniclare_client.interfaces.api.entry:run"
 
 [project.gui-scripts]
 unidesk = "uniclare_client.interfaces.desktop.entry:run"
@@ -35,6 +37,10 @@ desktop = [
     "pyqt6-webengine>=6.11.0; sys_platform == 'linux'",
     "pywebview>=6.1",
     "qtpy>=2.4.3; sys_platform == 'linux'",
+]
+api = [
+    "fastapi>=0.165.0",
+    "uvicorn>=0.54.0",
 ]
 
 [build-system]

@@ -19,3 +19,7 @@ class Settings(BaseSettings):
 
     # Webview Port
     desktop_http_port: int = 17321
+
+    # API
+    api_host: str = "127.0.0.1"
+    api_port: int = 17322
