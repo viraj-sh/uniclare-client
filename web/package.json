@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:desktop": "tsc -b && vite build --outDir ../src/uniclare_client/interfaces/desktop/static",
-    "build:api": "tsc -b && vite build --outDir ../src/uniclare_client/interfaces/api/static",
+    "build": "tsc -b && vite build --mode desktop",
+    "build:desktop": "tsc -b && vite build --mode desktop --outDir ../src/uniclare_client/interfaces/desktop/static",
+    "build:api": "tsc -b && vite build --mode api --outDir ../src/uniclare_client/interfaces/api/static",
     "build:all": "npm run build:desktop && npm run build:api",
     "lint": "eslint .",
     "preview": "vite preview"

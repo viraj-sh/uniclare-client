@@ -1,3 +1,7 @@
+export interface Session {
+  token: string;
+}
+
 export interface Captcha {
   value: number;
   session_token: string;
