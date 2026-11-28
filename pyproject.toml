@@ -52,3 +52,6 @@ dev = [
     "nuitka>=4.3.3",
     "requirements-parser>=0.13.1",
 ]
+
+[tool.vercel]
+entrypoint = "uniclare_client.interfaces.api.app:app"
