@@ -1,5 +1,6 @@
 **__pycache__
 src/uniclare_client/interfaces/desktop/static
+src/uniclare_client/interfaces/api/static
 flatpak-pip-generator.py
 flatpak-builder-tools-master
 .flatpak-builder

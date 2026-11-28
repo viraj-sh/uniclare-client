@@ -11,6 +11,7 @@ from uniclare_client.interfaces.api.routes.profile import router as profile_rout
 from uniclare_client.interfaces.api.routes.results import router as results_router
 from uniclare_client.interfaces.api.routes.system import router as system_router
 from uniclare_client.interfaces.api.routes.notifications import router as notifications_router
+from uniclare_client.interfaces.api.static import mount_frontend
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
     app.include_router(profile_router, prefix="/api")
     app.include_router(results_router, prefix="/api")
     app.include_router(notifications_router, prefix="/api")
+    mount_frontend(app)
     return app
 
 
