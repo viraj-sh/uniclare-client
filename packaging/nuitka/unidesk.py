@@ -1,4 +1,3 @@
-# nuitka-project-set: VERSION = __import__("tomllib").load(open("{MAIN_DIRECTORY}/../../pyproject.toml", "rb"))["project"]["version"]
 # nuitka-project-set: MACOS_MIN = __import__("os").getenv("MACOSX_DEPLOYMENT_TARGET", "11.0")
 # nuitka-project-set: ASSETS = "{MAIN_DIRECTORY}/../../.github/assets"
 
@@ -17,7 +16,7 @@
 # nuitka-project-if: {OS} == "Windows":
 #    nuitka-project: --msvc=latest
 #    nuitka-project: --windows-console-mode=attach
-#    nuitka-project: --windows-icon-from-ico={ASSETS}/app.png
+#    nuitka-project: --windows-icon-from-ico={ASSETS}/favicon.ico
 #    nuitka-project: --include-module=webview.platforms.winforms
 #    nuitka-project: --include-module=webview.platforms.edgechromium
 # nuitka-project-if: {OS} != "Linux":
@@ -28,7 +27,6 @@
 # nuitka-project: --assume-yes-for-downloads
 # nuitka-project: --product-name=Uniclare
 # nuitka-project: --company-name=viraj-sh
-# nuitka-project: --product-version={VERSION}
 # nuitka-project: --file-description="Uniclare desktop client"
 # nuitka-project: --output-dir=build/nuitka
 # nuitka-project: --include-package=uniclare_client
