@@ -49,6 +49,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "dmgbuild[badge-icons]>=2.0.0 ; sys_platform == 'darwin'",
     "nuitka>=4.3.3",
     "requirements-parser>=0.13.1",
 ]

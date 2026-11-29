@@ -1,5 +1,5 @@
 # nuitka-project-set: MACOS_MIN = __import__("os").getenv("MACOSX_DEPLOYMENT_TARGET", "11.0")
-# nuitka-project-set: ASSETS = "{MAIN_DIRECTORY}/../../.github/assets"
+# nuitka-project-set: ASSETS = "{MAIN_DIRECTORY}/../../assets"
 # nuitka-project-set: APPHELPER = __import__("PyObjCTools.AppHelper", fromlist=["x"]).__file__ if __import__("sys").platform == "darwin" else ""
 #
 # nuitka-project-if: {OS} == "Darwin":
