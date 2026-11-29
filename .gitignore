@@ -9,6 +9,7 @@ repo
 *.flatpak
 *.AppImage
 .env
+result
 # Ignore contents by default (using /* leaves the door open for whitelists)
 packaging/flatpak/*
 packaging/deb/*
