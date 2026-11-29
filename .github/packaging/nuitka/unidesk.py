@@ -1,5 +1,5 @@
 # nuitka-project-set: MACOS_MIN = __import__("os").getenv("MACOSX_DEPLOYMENT_TARGET", "11.0")
-# nuitka-project-set: ASSETS = "{MAIN_DIRECTORY}/../../assets"
+# nuitka-project-set: ASSETS = __import__("os").path.abspath(".github/assets")
 # nuitka-project-set: APPHELPER = __import__("PyObjCTools.AppHelper", fromlist=["x"]).__file__ if __import__("sys").platform == "darwin" else ""
 #
 # nuitka-project-if: {OS} == "Darwin":
@@ -16,6 +16,7 @@
 # nuitka-project-if: {OS} == "Linux":
 #    nuitka-project: --linux-create-installer
 #    nuitka-project: --product-version="3.1.0"
+#    nuitka-project: --linux-icon={ASSETS}/icon.png
 #    nuitka-project: --enable-plugin=pyqt6
 #    nuitka-project: --include-module=webview.platforms.qt
 #    nuitka-project: --include-package=qtpy
