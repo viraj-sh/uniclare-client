@@ -1,3 +1,6 @@
+import os
+import sys
+import traceback
 from importlib.resources import as_file, files
 from pathlib import Path
 
@@ -19,6 +22,7 @@ def run() -> None:
     storage_path = Path(user_data_dir("uniclare_client", appauthor=False)) / "webview"
     storage_path.mkdir(parents=True, exist_ok=True)
 
+    code = 0
     try:
         with as_file(
             files("uniclare_client.interfaces.desktop") / "static"
@@ -32,6 +36,13 @@ def run() -> None:
                 private_mode=False,
                 storage_path=str(storage_path),
             )
+    except Exception:
+        traceback.print_exc()
+        code = 1
     finally:
         runner.run(app.close())
         runner.stop()
+
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)
