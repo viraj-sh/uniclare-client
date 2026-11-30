@@ -25,7 +25,7 @@ modules:
           append-path: /usr/lib/sdk/node26/bin
           strip: true
       build-commands:
-          - cd web && npm install -g pnpm  # Or use corepack enable
+          - cd web && npm install -g pnpm # Or use corepack enable
           - cd web && pnpm install --offline --frozen-lockfile --store-dir=$FLATPAK_BUILDER_BUILDDIR/flatpak-node/pnpm-store
           - cd web && pnpm run build:desktop
           - pip3 install --prefix=/app --no-deps --no-build-isolation .
@@ -35,4 +35,6 @@ modules:
       sources:
           - type: dir
             path: ../../..
+            skip:
+                - web/node_modules
           - generated-sources.json
