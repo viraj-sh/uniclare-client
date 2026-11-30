@@ -2,8 +2,6 @@ id: io.github.viraj_sh.uniclare_client
 runtime: org.gnome.Platform
 runtime-version: "51"
 sdk: org.gnome.Sdk
-sdk-extensions:
-    - org.freedesktop.Sdk.Extension.node26
 command: unidesk
 
 finish-args:
@@ -22,12 +20,8 @@ modules:
     - name: unidesk
       buildsystem: simple
       build-options:
-          append-path: /usr/lib/sdk/node26/bin
           strip: true
       build-commands:
-          - cd web && npm install -g pnpm # Or use corepack enable
-          - cd web && pnpm install --offline --frozen-lockfile --store-dir=$FLATPAK_BUILDER_BUILDDIR/flatpak-node/pnpm-store
-          - cd web && pnpm run build:desktop
           - pip3 install --prefix=/app --no-deps --no-build-isolation .
           - install -Dm644 .github/packaging/flatpak/io.github.viraj_sh.uniclare_client.desktop /app/share/applications/io.github.viraj_sh.uniclare_client.desktop
           - install -Dm644 .github/packaging/flatpak/io.github.viraj_sh.uniclare_client.metainfo.xml /app/share/metainfo/io.github.viraj_sh.uniclare_client.metainfo.xml
@@ -36,5 +30,5 @@ modules:
           - type: dir
             path: ../../..
             skip:
+                - .git
                 - web/node_modules
-          - generated-sources.json
