@@ -9,7 +9,10 @@ repo
 *.flatpak
 *.AppImage
 .env
+.env.api
+.env.desktop
 result
+new_web
 # Ignore contents by default (using /* leaves the door open for whitelists)
 packaging/flatpak/*
 packaging/deb/*

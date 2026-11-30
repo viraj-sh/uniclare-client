@@ -5,6 +5,11 @@ from pydantic import BaseModel
 
 from uniclare_client.core.api import App
 from uniclare_client.core.errors import AppError
+import base64
+import re
+from pathlib import Path
+
+import webview
 
 log = logging.getLogger(__name__)
 
@@ -152,3 +157,25 @@ class JsApi:
 
     def health(self, args: dict | None = None) -> dict:
         return self._call(self._app.health())
+
+        # ---- files -----------------------------------------------------------
+
+    def save_file(self, args: dict) -> dict:
+        try:
+            filename = re.sub(r'[\\/:*?"<>|]+', "_", str(args["filename"])) or "result.pdf"
+            data = base64.b64decode(args["data_b64"])
+            window = webview.windows[0]
+            path = window.create_file_dialog(
+                webview.FileDialog.SAVE,
+                save_filename=filename,
+                file_types=("PDF files (*.pdf)",),
+            )
+            if not path:
+                return {"ok": True, "data": {"saved": False}}
+            if isinstance(path, (list, tuple)):
+                path = path[0]
+            Path(path).write_bytes(data)
+            return {"ok": True, "data": {"saved": True}}
+        except Exception:
+            log.exception("save_file failed")
+            return self._err("save_failed", "Could not save the file")
