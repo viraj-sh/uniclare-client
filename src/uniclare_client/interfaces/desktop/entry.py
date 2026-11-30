@@ -28,7 +28,7 @@ def run() -> None:
             files("uniclare_client.interfaces.desktop") / "static"
         ) as static_dir:
             webview.create_window(
-                "Uniclare",
+                "Unidesk",
                 str(static_dir / "index.html"),
                 js_api=api,
             )
