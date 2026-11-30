@@ -4,7 +4,7 @@
             "root": "src",
             "framework": "fastapi",
             "entrypoint": "uniclare_client.interfaces.api.app:app",
-            "buildCommand": "cd ../web && npm install && npm run build:api"
+            "buildCommand": "cd ../web && pnpm install && pnpm run build:api"
         }
     },
     "rewrites": [
