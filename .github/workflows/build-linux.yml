@@ -1,0 +1,88 @@
+name: Build Linux
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON_DOWNLOADS: never
+  NUITKA_CACHE_DIR: ${{ github.workspace }}/.nuitka-cache
+
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - uses: ./.github/actions/build-web
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patchelf ccache libfuse2t64
+          sudo wget -qO /usr/local/bin/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          sudo chmod +x /usr/local/bin/appimagetool
+
+      - name: Restore Nuitka cache
+        uses: actions/cache@v4
+        with:
+          path: .nuitka-cache
+          key: nuitka-${{ runner.os }}-${{ hashFiles('uv.lock', '.github/packaging/nuitka/unidesk.py') }}
+          restore-keys: nuitka-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          uv sync --extra desktop --frozen
+          uv pip install nuitka ordered-set zstandard
+
+      - name: Build with Nuitka
+        run: uv run --no-sync python -m nuitka .github/packaging/nuitka/unidesk.py
+
+      - name: Stage and repack AppImage
+        id: pkg
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then V="$GITHUB_REF_NAME"; else V="${GITHUB_SHA::7}"; fi
+          src=$(find build/nuitka -maxdepth 1 -name '*.AppImage' | head -n1)
+          if [[ -z "$src" ]]; then
+            echo "No AppImage produced"; ls -la build/nuitka; exit 1
+          fi
+          out="dist/Uniclare-$V-linux-x86_64.AppImage"
+          mkdir -p dist
+          cp "$src" "$out"
+          sh .github/scripts/fix_appimage.sh "$out"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uniclare-linux-x86_64
+          path: ${{ steps.pkg.outputs.file }}
+          retention-days: 14
+
+      - name: Publish release asset
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes \
+            || true
+          gh release upload "$GITHUB_REF_NAME" "${{ steps.pkg.outputs.file }}" --clobber

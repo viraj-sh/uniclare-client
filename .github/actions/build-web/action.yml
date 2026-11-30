@@ -1,0 +1,22 @@
+name: Build web
+description: Install dependencies and build the desktop frontend
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Install and build
+      shell: bash
+      working-directory: web
+      run: |
+        if [ -f pnpm-lock.yaml ]; then
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm run build:desktop
+        else
+          npm ci
+          npm run build:desktop
+        fi
