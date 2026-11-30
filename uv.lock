@@ -1637,7 +1637,7 @@ wheels = [
 
 [[package]]
 name = "uniclare-client"
-version = "3.1.0"
+version = "3.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

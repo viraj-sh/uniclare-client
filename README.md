@@ -2,6 +2,8 @@
 
 # Unofficial Uniclare Client
 
+[![PyPI version](https://img.shields.io/pypi/v/uniclare-client?style=flat-square)](https://pypi.org/project/uniclare-client/)
+
 An unofficial [Uniclare](https://play.google.com/store/apps/details?id=com.uniclarepro&hl=en_IN&pli=1) / [Student Uni Portal](https://studentportal.universitysolutions.in/) client that reveals full ESE marks and hidden result fields. Built for personal educational use and not affiliated with Uniclare or Student Portal.
 
 </div>
@@ -12,6 +14,30 @@ An unofficial [Uniclare](https://play.google.com/store/apps/details?id=com.unicl
 
 - Displays ESE, IA, viva/practical marks, and totals.
 - Reveals percentage, credits, grade points, and credit points.
+
+---
+
+☁️ **Web version:** [uniclare-client.netlify.app](https://uniclare-client.netlify.app/)
+
+
+
+### 📦 Installation
+
+```bash
+uv tool install 'uniclare-client[api,cli,desktop,mcp]'
+```
+Available commands: `uniapi` · `unicli` · `unidesk` · `unimcp`
+
+### Desktop Application
+
+> Download the latest release for your platform:
+
+- **macOS:** [.dmg](https://github.com/viraj-sh/uniclare-client/releases/latest)
+
+- **Windows:** [Microsoft Store](ms-windows-store://pdp/?productid=9P99MNHS0CFQ) · [.exe](https://github.com/viraj-sh/uniclare-client/releases/latest)
+
+- **Linux:** [AppImage](https://github.com/viraj-sh/uniclare-client/releases/latest) · [Flatpak](https://github.com/viraj-sh/uniclare-client/releases/latest)
+
 
 ---
 
