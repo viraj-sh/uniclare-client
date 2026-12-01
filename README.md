@@ -19,7 +19,17 @@ An unofficial [Uniclare](https://play.google.com/store/apps/details?id=com.unicl
 
 ☁️ **Web version:** [uniclare-client.netlify.app](https://uniclare-client.netlify.app/)
 
+### Desktop App [ Unidesk ]
 
+> Download the latest release for your platform:
+
+| Windows                | macOS                  | Linux              |
+|------------------------|------------------------|--------------------|
+| [Microsoft Store](https://apps.microsoft.com/detail/9P99MNHS0CFQ) | [DMG Installer][latest] | [Flatpak][latest]   |
+| [Portable ZIP][latest] | [ZIP (.app)][latest]    | [AppImage][latest]  |
+|                        |                        | [Nix Flake](https://github.com/viraj-sh/uniclare-client) |
+
+[latest]: https://github.com/viraj-sh/uniclare-client/releases/latest
 
 ### 📦 Installation
 
@@ -27,17 +37,6 @@ An unofficial [Uniclare](https://play.google.com/store/apps/details?id=com.unicl
 uv tool install 'uniclare-client[api,cli,desktop,mcp]'
 ```
 Available commands: `uniapi` · `unicli` · `unidesk` · `unimcp`
-
-### Desktop Application
-
-> Download the latest release for your platform:
-
-- **macOS:** [.dmg](https://github.com/viraj-sh/uniclare-client/releases/latest)
-
-- **Windows:** [Microsoft Store](ms-windows-store://pdp/?productid=9P99MNHS0CFQ) · [.exe](https://github.com/viraj-sh/uniclare-client/releases/latest)
-
-- **Linux:** [AppImage](https://github.com/viraj-sh/uniclare-client/releases/latest) · [Flatpak](https://github.com/viraj-sh/uniclare-client/releases/latest)
-
 
 ---
 
