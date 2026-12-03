@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Security
 
 from uniclare_client.core.api import App
 from uniclare_client.core.notifications.schema import Notification
@@ -15,7 +15,7 @@ async def list_notifications(
         description="Return at most this many notifications. "
         "Truncates client-side; the upstream API returns the full list.",
     ),
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> list[Notification]:
     """List the current student's notifications, newest first."""

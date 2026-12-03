@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Response, Security
 
 from uniclare_client.core.api import App
 from uniclare_client.core.auth.schema import Captcha, OtpInfo, Session
@@ -34,7 +34,7 @@ async def login(body: LoginRequest, app: App = Depends(get_app)) -> Session:
 
 @router.get("/session")
 async def session_status(
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> dict[str, bool]:
     return {"valid": await app.auth.verify_session(token)}
@@ -42,7 +42,7 @@ async def session_status(
 
 @router.post("/logout", status_code=204)
 async def logout(
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> Response:
     try:

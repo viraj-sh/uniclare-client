@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Security
 
 from uniclare_client.core.api import App
 from uniclare_client.core.results.schema import Result, ResultSummary
@@ -9,7 +9,7 @@ router = APIRouter(prefix="/results", tags=["results"])
 
 @router.get("", response_model=list[ResultSummary])
 async def list_results(
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> list[ResultSummary]:
     """List the current student's exam results, newest first."""
@@ -19,7 +19,7 @@ async def list_results(
 @router.get("/{exam_no}", response_model=Result)
 async def get_result_details(
     exam_no: str,
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> Result:
     """Fetch the complete details of a specific exam result.

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Security
 
 from uniclare_client.core.api import App
 from uniclare_client.core.profile.schema import Profile
@@ -9,7 +9,7 @@ router = APIRouter(prefix="/profile", tags=["profile"])
 
 @router.get("", response_model=Profile)
 async def get_profile(
-    token: str = Depends(get_session_token),
+    token: str = Security(get_session_token),
     app: App = Depends(get_app),
 ) -> Profile:
     """Fetch the current student's profile details."""
